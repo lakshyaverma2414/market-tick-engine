@@ -1,0 +1,51 @@
+{
+  "description": "Example Bank Nifty option tokens for January 2026",
+  "source": "https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json",
+  "update_frequency": "Weekly (every Wednesday for Bank Nifty)",
+  "tokens": {
+    "call_options": [
+      {
+        "token": "51278",
+        "symbol": "BANKNIFTY02JAN2650000CE",
+        "strike": "50000",
+        "expiry": "02JAN2026",
+        "type": "CE"
+      },
+      {
+        "token": "51279",
+        "symbol": "BANKNIFTY02JAN2650100CE",
+        "strike": "50100",
+        "expiry": "02JAN2026",
+        "type": "CE"
+      }
+    ],
+    "put_options": [
+      {
+        "token": "51499",
+        "symbol": "BANKNIFTY02JAN2650000PE",
+        "strike": "50000",
+        "expiry": "02JAN2026",
+        "type": "PE"
+      },
+      {
+        "token": "51500",
+        "symbol": "BANKNIFTY02JAN2650100PE",
+        "strike": "50100",
+        "expiry": "02JAN2026",
+        "type": "PE"
+      }
+    ]
+  },
+  "usage": {
+    "python": [
+      "List1 = ['51278', '51279', ...]  # Call options",
+      "List2 = ['51499', '51500', ...]  # Put options"
+    ]
+  },
+  "notes": [
+    "Update token lists weekly before expiry",
+    "Get latest tokens from Angel One master file",
+    "Maximum 500 tokens per WebSocket connection",
+    "Our system uses 2 connections for 82 tokens"
+  ]
+}

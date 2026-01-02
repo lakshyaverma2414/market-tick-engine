@@ -1,0 +1,48 @@
+# Sensitive files - NEVER COMMIT
+config/credentials.py
+config/jwt.json
+android-app/app/google-services.json
+
+# Data and logs
+data/
+logs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Docker
+.env
+
+# Android
+*.apk
+!android-app/releases/*.apk
+*.keystore
+!android-app/tick-datat-keystore.jks
+local.properties
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.iml
+.DS_Store
+
+# OS
+Thumbs.db

@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  market-data-collector:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: market-data-collector:latest
+    container_name: market-data-collector
+    restart: always
+    environment:
+      - TZ=Asia/Kolkata
+      - APP_DIR=/app
+      - DATA_DIR=/app/data
+      - LOGS_DIR=/app/logs
+      - CONFIG_DIR=/app/config
+    volumes:
+      - ../data:/app/data
+      - ../logs:/app/logs
+      - ../config:/app/config
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; exit(0 if os.path.exists('/app/data/tick_data_health.json') else 1)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
